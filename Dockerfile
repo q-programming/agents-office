@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY shared/package.json shared/
@@ -14,7 +14,7 @@ RUN npm run build -w web && \
       --outfile=dist/index.js "--banner:js=import{createRequire}from'node:module';const require=createRequire(import.meta.url);" && \
     mkdir /data-empty
 
-FROM node:22-alpine AS node-slim
+FROM node:25-alpine AS node-slim
 # UPX effort: -1 (fast) .. -9, or --best (~2 MB smaller than -9 but ~19x slower); CI uses -1 for PRs, -9 for master.
 ARG UPX_LEVEL=-9
 RUN apk add --no-cache binutils upx
