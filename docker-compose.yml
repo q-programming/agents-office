@@ -1,0 +1,33 @@
+services:
+  office:
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-dev}
+    image: ghcr.io/q-programming/agents-office:latest
+    restart: unless-stopped
+    # Runs as the host user: the CLIs keep their session files private (0600), so another uid cannot read titles.
+    # `npm run docker:up` sets OFFICE_UID/OFFICE_GID; the fallback is the image's unprivileged user.
+    user: '${OFFICE_UID:-65532}:${OFFICE_GID:-65532}'
+    ports:
+      # Published on the host loopback only. Inside the container the server binds 0.0.0.0 so the port mapping works.
+      - '127.0.0.1:3333:3333'
+    environment:
+      # Fixed ingest token (set by `npm run docker:up`, or put OFFICE_TOKEN=... in .env) so hooks keep working across restarts.
+      OFFICE_TOKEN: ${OFFICE_TOKEN:-}
+      # The server binds 0.0.0.0 inside the container; the port is published on host loopback only (see ports).
+      OFFICE_ALLOW_REMOTE: '1'
+      OFFICE_STALE_MS: '900000'
+      OFFICE_PRUNE_MS: '1800000'
+      OFFICE_CHILD_PRUNE_MS: '120000'
+    pids_limit: 128
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp
+      # Token and forwarder config are written here at start-up.
+      - /data:uid=${OFFICE_UID:-65532},gid=${OFFICE_GID:-65532},mode=700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

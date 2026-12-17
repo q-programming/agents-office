@@ -1,0 +1,26 @@
+[
+  {
+    "label": "agent-turn-complete",
+    "recvAt": 1000,
+    "payload": {
+      "type": "agent-turn-complete",
+      "thread-id": "th-1",
+      "turn-id": "t-1",
+      "cwd": "/work/app",
+      "input-messages": ["SECRET PROMPT"],
+      "last-assistant-message": "SECRET REPLY"
+    }
+  },
+  {
+    "label": "agent-turn-complete",
+    "recvAt": 2000,
+    "payload": {
+      "type": "agent-turn-complete",
+      "thread-id": "th-1",
+      "turn-id": "t-2",
+      "cwd": "/work/app",
+      "input-messages": ["SECRET PROMPT 2"],
+      "last-assistant-message": "SECRET REPLY 2"
+    }
+  }
+]

@@ -1,0 +1,25 @@
+name: Setup
+description: Set up Node, restore the shared node_modules cache, and run npm ci on a cache miss
+
+inputs:
+  node-version:
+    description: Node.js version
+    default: '22.12'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: |
+          node_modules
+          server/node_modules
+          web/node_modules
+        key: ${{ runner.os }}-node${{ inputs.node-version }}-modules-${{ hashFiles('package-lock.json') }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      run: npm ci
+      shell: bash
