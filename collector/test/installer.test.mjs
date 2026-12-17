@@ -36,6 +36,8 @@ const HOOK_SCRIPT = resolve(
   'agents-office-hook.mjs',
 );
 const quiet = () => undefined;
+const launcherFile = (dataDir) =>
+  join(dataDir, process.platform === 'win32' ? 'agents-office-hook.cmd' : 'agents-office-hook');
 
 function sandbox() {
   const home = mkdtempSync(join(tmpdir(), 'office-home-'));
@@ -88,7 +90,8 @@ test('reinstalling replaces an older long command with the launcher command', ()
   };
   const next = mergeDroid(old, { launcher: '/h/.agents-office/agents-office-hook' });
   const commands = next.hooks.Stop.flatMap((group) => group.hooks.map((hook) => hook.command));
-  assert.deepEqual(commands, ["'/h/.agents-office/agents-office-hook' droid Stop"]);
+  const expected = commandFor('droid', 'Stop', '/h/.agents-office/agents-office-hook');
+  assert.deepEqual(commands, [process.platform === 'win32' ? expected.generic : expected.bash]);
 });
 
 test('end to end in a sandbox HOME: install, status, uninstall, backups exist, other hooks untouched', async () => {
@@ -102,7 +105,7 @@ test('end to end in a sandbox HOME: install, status, uninstall, backups exist, o
   await install({ env, log: quiet });
   assert.ok(existsSync(where.copilotFile));
   assert.ok(existsSync(join(where.dataDir, 'collector.json')));
-  assert.ok(existsSync(join(where.dataDir, 'agents-office-hook')), 'launcher written');
+  assert.ok(existsSync(launcherFile(where.dataDir)), 'launcher written');
   assert.deepEqual(status({ env, log: quiet }), {
     copilot: true,
     droid: true,
@@ -128,10 +131,7 @@ test('end to end in a sandbox HOME: install, status, uninstall, backups exist, o
     gemini: false,
     codex: false,
   });
-  assert.ok(
-    !existsSync(join(where.dataDir, 'agents-office-hook')),
-    'launcher removed on full uninstall',
-  );
+  assert.ok(!existsSync(launcherFile(where.dataDir)), 'launcher removed on full uninstall');
   assert.deepEqual(
     JSON.parse(readFileSync(where.droidSettings, 'utf8')),
     existing,
@@ -255,7 +255,7 @@ test('gemini merge round trips, is idempotent and uses millisecond timeouts', ()
   assert.deepEqual(mergeGemini(once, { launcher: '/h/.agents-office/agents-office-hook' }), once);
   assert.equal(once.hooks.AfterTool.length, 2);
   assert.equal(once.hooks.BeforeAgent[0].hooks[0].timeout, 5000);
-  assert.ok(once.hooks.Notification[0].hooks[0].command.endsWith("' gemini Notification"));
+  assert.ok(once.hooks.Notification[0].hooks[0].command.endsWith(' gemini Notification'));
   assert.deepEqual(unmergeGemini(once), settings);
 });
 
@@ -394,7 +394,7 @@ test('standalone cli.mjs from a temp dir downloads the hook, pins launcher to ~/
     assert.ok(requests.some((r) => r.url === '/collector/agents-office-hook.mjs'));
     const hook = join(where.dataDir, 'agents-office-hook.mjs');
     assert.equal(readFileSync(hook, 'utf8'), readFileSync(HOOK_SCRIPT, 'utf8'));
-    const launcher = readFileSync(join(where.dataDir, 'agents-office-hook'), 'utf8');
+    const launcher = readFileSync(launcherFile(where.dataDir), 'utf8');
     assert.ok(launcher.includes(hook), 'launcher pinned to the data dir copy');
     assert.ok(!launcher.includes(lonely), 'launcher does not reference the download location');
     assert.equal(
@@ -405,7 +405,7 @@ test('standalone cli.mjs from a temp dir downloads the hook, pins launcher to ~/
     const removed = await runNode([standalone, 'uninstall'], env);
     assert.equal(removed.code, 0, removed.out);
     assert.ok(!existsSync(hook), 'hook copy removed');
-    assert.ok(!existsSync(join(where.dataDir, 'agents-office-hook')));
+    assert.ok(!existsSync(launcherFile(where.dataDir)));
   });
   assert.ok(existsSync(home));
 });
@@ -437,5 +437,5 @@ test('repo install also copies the hook into the data dir and pins the launcher 
   await install({ only: 'copilot', env, log: quiet });
   const hook = join(where.dataDir, 'agents-office-hook.mjs');
   assert.ok(existsSync(hook));
-  assert.ok(readFileSync(join(where.dataDir, 'agents-office-hook'), 'utf8').includes(hook));
+  assert.ok(readFileSync(launcherFile(where.dataDir), 'utf8').includes(hook));
 });

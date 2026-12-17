@@ -16,33 +16,19 @@ env:
   IMAGE_NAME: ghcr.io/q-programming/agents-office
 
 jobs:
-  install:
-    name: install
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-
-  typecheck:
-    needs: install
+  quality:
+    name: Quality
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - run: npm run typecheck
-
-  lint:
-    needs: install
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
       - run: npm run lint
       - run: npm run format:check
+      - run: npm audit --omit=dev --audit-level=high
 
   test:
-    name: test (node ${{ matrix.node }})
-    needs: install
+    name: Tests (node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -58,7 +44,7 @@ jobs:
         run: npm run coverage --if-present
 
   collector-test:
-    name: collector tests (${{ matrix.os }})
+    name: Collector tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -72,23 +58,17 @@ jobs:
       - run: node --test "collector/test/*.test.mjs"
         shell: bash
 
-  audit:
-    needs: install
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-      - run: npm audit --omit=dev --audit-level=high
-
   build:
-    needs: [typecheck, lint, test, collector-test, audit]
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - run: npm run build
 
+  # Docker image is always built and scanned; it is only pushed from master
   docker:
+    name: Docker
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -125,7 +105,7 @@ jobs:
           tags: ${{ env.IMAGE_NAME }}:scan
           cache-from: type=gha
       - name: Trivy scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE_NAME }}:scan
           severity: CRITICAL,HIGH
@@ -144,3 +124,13 @@ jobs:
           provenance: mode=max
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Single stable status check for rulesets: require only "CI passed"
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [quality, test, collector-test, build, docker]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = true ]; then exit 1; fi
