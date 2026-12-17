@@ -1,0 +1,11 @@
+export const EYE_GLOW = '#67e8f9';
+export const EYE_GLOW_ALERT = '#fdba74';
+export const EYE_GLOW_DONE = '#86efac';
+export const EYE_GLOW_FAILED = '#fca5a5';
+export const EYE_GLOW_OFF = '#64748b';
+export const VISOR = '#0f1a2e';
+export const VISOR_OFF = '#1e293b';
+export const SHELL_LIGHT = '#f1f5f9';
+export const SHELL_MID = '#cbd5e1';
+export const SHELL_DARK = '#94a3b8';
+export const SHELL_OFF = '#94a3b8';

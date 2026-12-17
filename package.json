@@ -1,0 +1,62 @@
+{
+  "name": "agents-office",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "author": "Q-Programming",
+  "type": "module",
+  "description": "Live miniature-office dashboard for GitHub Copilot CLI, Factory Droid, Gemini CLI and Codex agent hierarchies",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "node server/dist/index.js",
+    "test": "npm run test -w server -w web && node --test \"collector/test/*.test.mjs\"",
+    "test:e2e": "playwright test -c e2e/playwright.config.mjs",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "setup": "npm ci && npm run build && npm run hooks:install",
+    "hooks:install": "node collector/cli.mjs install",
+    "hooks:uninstall": "node collector/cli.mjs uninstall",
+    "hooks:status": "node collector/cli.mjs status",
+    "docker:up": "node scripts/docker-up.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/q-programming/agents-office.git"
+  },
+  "homepage": "https://github.com/q-programming/agents-office#readme",
+  "bugs": {
+    "url": "https://github.com/q-programming/agents-office/issues"
+  },
+  "keywords": [
+    "copilot-cli",
+    "factory-droid",
+    "gemini-cli",
+    "codex",
+    "ai-agents",
+    "dashboard",
+    "hooks",
+    "observability"
+  ]
+}
