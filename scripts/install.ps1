@@ -32,4 +32,4 @@ if (-not $NoHooks) {
 
 Write-Host ''
 Write-Host 'Done. Start the dashboard with:  npm start'
-Write-Host 'Then open http://localhost:3333 and start a Copilot CLI, Droid, Gemini CLI or Codex session.'
+Write-Host 'Then open http://localhost:3333 and start a CLI agent session.'

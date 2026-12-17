@@ -5,7 +5,7 @@
 
 A self-hosted, local dashboard that visualizes the live agent hierarchy of your AI coding CLIs as a miniature animated office.
 
-Supported CLIs: **GitHub Copilot CLI**, **Factory Droid** (verified), **Gemini CLI** and **Codex** (unverified, see [Limitations](#limitations)).
+Supported CLIs: **GitHub Copilot CLI**, **Factory Droid**, **Antigravity CLI** (`agy`; verified), **Gemini CLI** and **Codex** (unverified, see [Limitations](#limitations)).
 
 ## Features
 
@@ -104,7 +104,7 @@ The container runs the server on its own; it is not allowed to touch your files 
 ### 2. Connect your CLIs
 
 Open <http://localhost:3333>, click **Connect a CLI**, and copy the command for your OS. It downloads the installer from
-the dashboard itself and registers hooks for the CLIs it finds (Copilot CLI, Droid, Gemini CLI, Codex). The command is
+the dashboard itself and registers hooks for the CLIs it finds (Copilot CLI, Droid, Gemini CLI, Codex, Antigravity CLI). The command is
 self-contained: it reads the token from `~/.agents-office/token`, prints it, and passes it to the
 installer. If the dashboard runs elsewhere (for example in Docker), put the token in place of the `cat`. Run it on the machine
 where the CLI runs (Windows, WSL and macOS can all point at the same dashboard).
@@ -225,6 +225,7 @@ Synthetic events are used only in reducer and UI tests. `server/test/adapters/re
 | Droid       | Merges entries into `~/.factory/settings.json`, keeping existing hooks, after writing a timestamped backup. Files with comments are refused. |
 | Gemini CLI  | Merges `hooks` into `~/.gemini/settings.json` (or `$GEMINI_HOME`), same rules as Droid.                                                      |
 | Codex       | Sets `notify = [...]` in `~/.codex/config.toml` (or `$CODEX_HOME`) after a backup. Refuses if a `notify` program already exists.             |
+| Antigravity | Adds one `agents-office` entry to `~/.gemini/config/hooks.json` (or `$GEMINI_HOME/config`), leaving other hooks untouched.                   |
 
 The installer also creates `~/.agents-office/` containing the ingest token, the forwarder config (`collector.json`), both
 mode `0600`, and a launcher (`agents-office-hook`, or `.cmd` on Windows). The token is never written into hook commands.
@@ -346,6 +347,9 @@ Verified against Copilot CLI 1.0.128 and Droid 1.35.0.
 - **Gemini CLI and Codex are unverified.** Their payload shapes come from documentation, not captures. Gemini hooks carry
   no parent id, so only root sessions show. Codex `notify` fires only on turn completion: expect an idle agent per
   thread, with no live activity or attention. The Codex hook never reads or stores `input-messages` or `last-assistant-message`.
+- **Antigravity CLI has no attention state.** It exposes no permission-prompt hook, so agents show working, thinking and
+  idle only. Conversations whose id differs from `rootConversationId` are drawn as children; that sub-agent payload has
+  not been captured yet. Prompts and tool results are never read or stored.
 
 ## License
 

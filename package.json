@@ -5,7 +5,7 @@
   "license": "GPL-3.0-or-later",
   "author": "Q-Programming",
   "type": "module",
-  "description": "Live miniature-office dashboard for GitHub Copilot CLI, Factory Droid, Gemini CLI and Codex agent hierarchies",
+  "description": "Live miniature-office dashboard for GitHub Copilot CLI, Factory Droid, Gemini CLI, Codex and Antigravity CLI agent hierarchies",
   "engines": {
     "node": ">=22.12"
   },

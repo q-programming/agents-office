@@ -1,4 +1,5 @@
 import { Provider, type AgentEvent } from '@office/shared';
+import { adaptAgy } from './agy.js';
 import { adaptCopilot } from './copilot.js';
 import { adaptCodex } from './codex.js';
 import { adaptDroid } from './droid.js';
@@ -16,6 +17,8 @@ export function normalize(raw: RawHook): AgentEvent[] {
       return adaptGemini(raw);
     case Provider.Codex:
       return adaptCodex(raw);
+    case Provider.Agy:
+      return adaptAgy(raw);
     default:
       // Unknown provider: never fall through to another adapter.
       return [];

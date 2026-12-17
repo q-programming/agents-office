@@ -34,4 +34,4 @@ fi
 
 echo
 echo "Done. Start the dashboard with:  npm start"
-echo "Then open http://localhost:3333 and start a Copilot CLI, Droid, Gemini CLI or Codex session."
+echo "Then open http://localhost:3333 and start a CLI agent session."

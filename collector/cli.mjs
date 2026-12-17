@@ -6,6 +6,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   renameSync,
   unlinkSync,
   writeFileSync,
@@ -36,6 +37,7 @@ const Target = Object.freeze({
   Droid: 'droid',
   Gemini: 'gemini',
   Codex: 'codex',
+  Agy: 'agy',
 });
 const TARGETS = Object.values(Target);
 
@@ -75,6 +77,12 @@ export const GEMINI_EVENTS = [
   'AfterTool',
   'Notification',
 ];
+
+// Antigravity CLI: tool events take a matcher group, the others are a flat handler list.
+export const AGY_TOOL_EVENTS = ['PreToolUse', 'PostToolUse'];
+export const AGY_FLAT_EVENTS = ['SessionStart', 'PreInvocation', 'Stop'];
+const AGY_HOOK_NAME = 'agents-office';
+const AGY_TIMEOUT_SEC = 5;
 
 // UNVERIFIED against a live CLI: Codex runs `notify` with one JSON argument, only for this event type.
 export const CODEX_EVENT = 'agent-turn-complete';
@@ -224,6 +232,29 @@ export function unmergeGemini(settings) {
   return cleaned;
 }
 
+// ---------- Antigravity CLI: one named entry in ~/.gemini/config/hooks.json, other hooks untouched ----------
+
+export function mergeAgy(hooksFile, options = {}) {
+  const handler = (event) => ({
+    type: 'command',
+    command: commandFor(Target.Agy, event, options.launcher, options.platform).generic,
+    timeout: AGY_TIMEOUT_SEC,
+  });
+  const entry = {};
+  for (const event of AGY_TOOL_EVENTS) {
+    entry[event] = [{ matcher: '*', hooks: [handler(event)] }];
+  }
+  for (const event of AGY_FLAT_EVENTS) {
+    entry[event] = [handler(event)];
+  }
+  return { ...unmergeAgy(hooksFile), [AGY_HOOK_NAME]: entry };
+}
+
+export function unmergeAgy(hooksFile) {
+  const { [AGY_HOOK_NAME]: _ours, ...rest } = hooksFile;
+  return rest;
+}
+
 // ---------- Codex: a top-level `notify = [...]` line in ~/.codex/config.toml ----------
 
 const TOML_TABLE_HEADER = /^[ \t]*\[\[?[ \t]*[A-Za-z_][\w.\- ]*\]\]?[ \t]*(#.*)?$/m;
@@ -342,6 +373,7 @@ export function paths(env = process.env) {
     droidSettings: join(env.FACTORY_HOME || join(home, '.factory'), 'settings.json'),
     geminiSettings: join(env.GEMINI_HOME || join(home, '.gemini'), 'settings.json'),
     codexConfig: join(env.CODEX_HOME || join(home, '.codex'), 'config.toml'),
+    agyHooks: join(env.GEMINI_HOME || join(home, '.gemini'), 'config', 'hooks.json'),
     dataDir: env.OFFICE_DATA_DIR || join(home, '.agents-office'),
   };
 }
@@ -416,6 +448,13 @@ function installGemini(target, launcher) {
   return saved ? `${target} (backup: ${saved})` : target;
 }
 
+function installAgy(target, launcher) {
+  const current = readJson(target);
+  const saved = backup(target);
+  writeAtomic(target, toJson(mergeAgy(current, { launcher })), MODE_PRIVATE_FILE);
+  return saved ? `${target} (backup: ${saved})` : target;
+}
+
 function installCodex(target, launcher) {
   const current = existsSync(target) ? readFileSync(target, 'utf8') : '';
   const next = mergeCodex(current, { launcher });
@@ -450,6 +489,9 @@ export async function install({
   }
   if (wants(only, Target.Codex)) {
     done.push(installCodex(where.codexConfig, launcher));
+  }
+  if (wants(only, Target.Agy)) {
+    done.push(installAgy(where.agyHooks, launcher));
   }
   log(`Installed hooks:\n  ${done.join('\n  ')}`);
   log('Existing hooks were preserved. Restart running CLI sessions to pick up hook changes.');
@@ -492,6 +534,20 @@ function uninstallGemini(target) {
   return `cleaned ${target}`;
 }
 
+function uninstallAgy(target) {
+  if (!existsSync(target)) {
+    return undefined;
+  }
+  const current = readJson(target);
+  const next = unmergeAgy(current);
+  if (JSON.stringify(current) === JSON.stringify(next)) {
+    return undefined;
+  }
+  backup(target);
+  writeAtomic(target, toJson(next), MODE_PRIVATE_FILE);
+  return `cleaned ${target}`;
+}
+
 function uninstallCodex(target) {
   if (!existsSync(target)) {
     return undefined;
@@ -522,6 +578,9 @@ export function uninstall({ only, env = process.env, log = console.log } = {}) {
   if (wants(only, Target.Codex)) {
     done.push(uninstallCodex(where.codexConfig));
   }
+  if (wants(only, Target.Agy)) {
+    done.push(uninstallAgy(where.agyHooks));
+  }
   if (!only) {
     const launcher = launcherPath(where.dataDir);
     if (existsSync(launcher)) {
@@ -550,6 +609,14 @@ function droidHooksInstalled(settingsFile) {
   }
 }
 
+function agyInstalled(file) {
+  try {
+    return AGY_HOOK_NAME in readJson(file);
+  } catch {
+    return false;
+  }
+}
+
 function codexInstalled(file) {
   try {
     return codexNotifyState(readFileSync(file, 'utf8')) === 'ours';
@@ -564,17 +631,19 @@ export function status({ env = process.env, log = console.log } = {}) {
   const droid = droidHooksInstalled(where.droidSettings);
   const gemini = droidHooksInstalled(where.geminiSettings);
   const codex = codexInstalled(where.codexConfig);
+  const agy = agyInstalled(where.agyHooks);
   log(`copilot hooks: ${copilot ? `installed (${where.copilotFile})` : 'not installed'}`);
   log(`droid hooks:   ${droid ? `installed (${where.droidSettings})` : 'not installed'}`);
   log(`gemini hooks:  ${gemini ? `installed (${where.geminiSettings})` : 'not installed'}`);
   log(`codex notify:  ${codex ? `installed (${where.codexConfig})` : 'not installed'}`);
-  return { copilot, droid, gemini, codex };
+  log(`agy hooks:     ${agy ? `installed (${where.agyHooks})` : 'not installed'}`);
+  return { copilot, droid, gemini, codex, agy };
 }
 
 // ---------- command line ----------
 
 const USAGE =
-  'usage: cli.mjs <install|uninstall|status> [--only copilot|droid|gemini|codex] [--url http://host:3333] [--token T]';
+  'usage: cli.mjs <install|uninstall|status> [--only copilot|droid|gemini|codex|agy] [--url http://host:3333] [--token T]';
 
 function flagValue(args, name) {
   const index = args.indexOf(`--${name}`);
@@ -605,7 +674,13 @@ async function runCli(args) {
 }
 
 function isMainModule() {
-  return Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  if (!process.argv[1]) return false;
+  // import.meta.url is symlink-resolved (e.g. macOS /var -> /private/var), argv[1] is not.
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  }
 }
 
 if (isMainModule()) {

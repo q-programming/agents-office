@@ -82,8 +82,9 @@ export const ConnectCliPanel = ({ onClose, origin }: Props): ReactElement => {
         </div>
         <p className="mt-1 text-xs leading-relaxed text-slate-400">
           Run this on the machine where your agents run. It installs hooks for Copilot CLI, Droid,
-          Gemini CLI and Codex (add <code className="text-sky-300">--only &lt;name&gt;</code> to
-          pick one). Node 22.12+ is required on that machine.
+          Gemini CLI, Codex and Antigravity CLI (add{' '}
+          <code className="text-sky-300">--only &lt;name&gt;</code> to pick one). Node 22.12+ is
+          required on that machine.
         </p>
         <div role="tablist" aria-label="Platform" className="mt-3 flex gap-1">
           {TABS.map((tab) => (

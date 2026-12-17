@@ -95,6 +95,61 @@ describe('Codex adapter (unverified payload shape)', () => {
   });
 });
 
+describe('Antigravity adapter (payloads captured from a live agy)', () => {
+  const hooks = loadFixture('agy1');
+  const events = toEvents(Provider.Agy, hooks);
+
+  it('maps a turn to started, thinking, tool activity and idle on one root agent', () => {
+    expect(events.map((event) => event.type)).toEqual([
+      EventType.Started,
+      EventType.Thinking,
+      EventType.Activity,
+      EventType.Thinking,
+      EventType.Thinking,
+      EventType.Activity,
+      EventType.Thinking,
+      EventType.Thinking,
+      EventType.Idle,
+    ]);
+    for (const event of events) {
+      expect(event.provider).toBe(Provider.Agy);
+      expect(event.agentId).toBe('agy-1');
+      expect(event.parentAgentId).toBeUndefined();
+    }
+    expect(events[2]?.activity).toBe('Running echo');
+    expect(events[5]?.activity).toBe('Reading cap.mjs');
+  });
+
+  it('never stores prompts or tool results', () => {
+    expect(JSON.stringify(events)).not.toMatch(/SECRET/);
+  });
+
+  it('links a conversation with a different root as a child of that root', () => {
+    const child = normalize({
+      provider: Provider.Agy,
+      event: 'PreInvocation',
+      receivedAt: 1,
+      payload: {
+        conversationId: 'c-2',
+        rootConversationId: 'agy-1',
+        hookEventName: 'PreInvocation',
+      },
+    });
+    expect(child[0]?.sessionId).toBe('agy-1');
+    expect(child[0]?.agentId).toBe('c-2');
+    expect(child[0]?.parentAgentId).toBe('agy-1');
+  });
+
+  it('ignores invalid payloads and unknown hooks', () => {
+    const raw = { provider: Provider.Agy, event: 'X', receivedAt: 1 };
+    expect(normalize({ ...raw, payload: 'nope' })).toEqual([]);
+    expect(normalize({ ...raw, payload: { hookEventName: 'Stop' } })).toEqual([]);
+    expect(
+      normalize({ ...raw, payload: { conversationId: 'a', hookEventName: 'PostInvocation' } }),
+    ).toEqual([]);
+  });
+});
+
 describe('pipeline dispatch', () => {
   it('returns [] for an unknown provider instead of falling through to Copilot', () => {
     const payload = { sessionId: 's', hook_event_name: 'SessionStart', session_id: 's' };

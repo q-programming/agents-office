@@ -6,7 +6,7 @@ CLI hook → collector/agents-office-hook.mjs → POST /ingest → adapter → A
 
 ## Components
 
-- **Collector** (`collector/`): `agents-office-hook.mjs` is invoked by each CLI's hook mechanism and forwards the raw payload with the bearer token to the server; `cli.mjs` installs, removes and reports hook configuration for Copilot CLI, Droid, Gemini CLI and Codex.
+- **Collector** (`collector/`): `agents-office-hook.mjs` is invoked by each CLI's hook mechanism and forwards the raw payload with the bearer token to the server; `cli.mjs` installs, removes and reports hook configuration for Copilot CLI, Droid, Gemini CLI, Codex and Antigravity CLI.
 - **HTTP layer** (`server/src/http`): router (`/ingest`, `/events`, `/api/state`, `/api/health`), Host allow-list and token checks, security headers, static UI.
 - **Adapters** (`server/src/adapters`): one per provider; `normalize.ts` dispatches on `raw.provider` and returns provider-neutral `AgentEvent`s. Unknown providers yield nothing.
 - **Domain** (`server/src/domain`): the reducer. It de-duplicates events, tolerates out-of-order delivery, rejects parent cycles, derives attention and waiting states, marks silent agents disconnected (sweeper) and prunes finished trees.

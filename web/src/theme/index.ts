@@ -72,6 +72,7 @@ export const PROVIDER_STYLE: Record<Provider, ProviderStyle> = {
   [Provider.Droid]: { name: 'Factory Droid', short: 'Droid', color: '#f97316' },
   [Provider.Gemini]: { name: 'Gemini CLI', short: 'Gemini', color: '#3b82f6' },
   [Provider.Codex]: { name: 'Codex CLI', short: 'Codex', color: '#10b981' },
+  [Provider.Agy]: { name: 'Antigravity CLI', short: 'Antigravity', color: '#ec4899' },
 };
 
 /** Style lookup that tolerates providers this build does not know about. */
@@ -87,6 +88,7 @@ export const PROVIDER_ORDER: readonly Provider[] = [
   Provider.Droid,
   Provider.Gemini,
   Provider.Codex,
+  Provider.Agy,
 ];
 
 /** Stable per-agent accent. The hash is avalanched so similar ids still land far apart, and the muddy olive band is skipped. */

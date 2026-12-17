@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Live miniature-office dashboard for agent hierarchies of GitHub Copilot CLI, Factory Droid, Gemini CLI and Codex.
+- Live miniature-office dashboard for agent hierarchies of GitHub Copilot CLI, Factory Droid, Gemini CLI, Codex and Antigravity CLI.
 - Hook collector and installer CLI (`install`, `uninstall`, `status`).
 - Docker setup, token-authenticated ingest and Host allow-list.
 - The server serves the collector at `GET /collector/cli.mjs` and `GET /collector/agents-office-hook.mjs` (allow-listed, Host-checked, `no-store`); the Docker image bundles both under `/app/collector` (`OFFICE_COLLECTOR_DIR` overrides).

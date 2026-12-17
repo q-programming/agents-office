@@ -21,12 +21,14 @@ import {
   launcherScript,
   mergeCodex,
   mergeDroid,
+  mergeAgy,
   mergeGemini,
   paths,
   status,
   uninstall,
   unmergeCodex,
   unmergeDroid,
+  unmergeAgy,
   unmergeGemini,
 } from '../cli.mjs';
 
@@ -111,6 +113,7 @@ test('end to end in a sandbox HOME: install, status, uninstall, backups exist, o
     droid: true,
     gemini: true,
     codex: true,
+    agy: true,
   });
   assert.ok(
     readdirSync(join(home, '.factory')).some((name) => name.includes('office-backup')),
@@ -130,6 +133,7 @@ test('end to end in a sandbox HOME: install, status, uninstall, backups exist, o
     droid: false,
     gemini: false,
     codex: false,
+    agy: false,
   });
   assert.ok(!existsSync(launcherFile(where.dataDir)), 'launcher removed on full uninstall');
   assert.deepEqual(
@@ -259,6 +263,27 @@ test('gemini merge round trips, is idempotent and uses millisecond timeouts', ()
   assert.deepEqual(unmergeGemini(once), settings);
 });
 
+test('agy merge adds one named entry, is idempotent, keeps other hooks and unmerges exactly', () => {
+  const others = {
+    linter: { PostToolUse: [{ matcher: 'run_command', hooks: [{ command: './lint.sh' }] }] },
+  };
+  const once = mergeAgy(others, { launcher: '/h/.agents-office/agents-office-hook' });
+  assert.deepEqual(mergeAgy(once, { launcher: '/h/.agents-office/agents-office-hook' }), once);
+  assert.deepEqual(once.linter, others.linter);
+  const ours = once['agents-office'];
+  assert.deepEqual(Object.keys(ours).sort(), [
+    'PostToolUse',
+    'PreInvocation',
+    'PreToolUse',
+    'SessionStart',
+    'Stop',
+  ]);
+  assert.equal(ours.PreToolUse[0].matcher, '*');
+  assert.ok(ours.PreToolUse[0].hooks[0].command.includes('agy PreToolUse'));
+  assert.ok(ours.Stop[0].command.includes('agy Stop'));
+  assert.deepEqual(unmergeAgy(once), others);
+});
+
 test('codex notify: added before tables, refreshed, removed exactly, foreign notify refused', () => {
   const launcher = '/h/.agents-office/agents-office-hook';
   const original = 'model = "x"\n\n[profiles.a]\nnotify_me = true\n';
@@ -300,6 +325,7 @@ test('gemini and codex end to end: backups, refusal on comments and on foreign n
     droid: false,
     gemini: true,
     codex: true,
+    agy: false,
   });
   assert.ok(readdirSync(join(home, '.gemini')).some((name) => name.includes('office-backup')));
   assert.ok(readdirSync(join(home, '.codex')).some((name) => name.includes('office-backup')));

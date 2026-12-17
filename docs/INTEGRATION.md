@@ -107,6 +107,23 @@ Open questions to verify: Gemini timeout unit and whether empty stdout is accept
 subagents or a parent id; Codex notify argv position on Windows (`.cmd` launcher quoting of JSON) and any newer notify
 event types (`approval-requested` etc.).
 
+## Antigravity CLI (`agy`)
+
+Verified against a live `agy` (payloads captured on Windows; fixture `server/test/fixtures/agy1.json`, sanitized).
+
+- Config: a named `agents-office` entry in `~/.gemini/config/hooks.json` (`$GEMINI_HOME/config/hooks.json`). Tool events
+  use `[{matcher:'*', hooks:[{type:'command', command, timeout}]}]`; `SessionStart`, `PreInvocation` and `Stop` are flat
+  handler lists. Uninstall removes only that entry.
+- Payload (stdin, camelCase): `conversationId`, `rootConversationId`, `cwd`, `transcriptPath`, `hookEventName`, plus
+  `toolCall {id, name, args}` on tool events and `terminationReason` on `Stop`.
+- Mapping: SessionStart → started; PreInvocation → thinking; PreToolUse → activity (tool names such as `run_command` and
+  args such as `CommandLine` are mapped to the shared vocabulary); PostToolUse → thinking; Stop → idle.
+- Identity: agentId = `conversationId`, sessionId = `rootConversationId`. If they differ the conversation is a child of the
+  root (inferred; sub-agent payloads not yet captured).
+- No attention state (no permission-prompt hook) and no session-end event, so ended sessions go Disconnected via the sweeper.
+- Never read: `lastUserInput`, `result` (tool output), model output.
+- Hook stdout is parsed strictly as JSON by agy; the forwarder prints nothing and agy accepts that.
+
 ## Server-served collector
 
 The server exposes exactly two static files, subject to the normal Host allow-list: `GET /collector/cli.mjs` and `GET /collector/agents-office-hook.mjs` (`text/javascript; charset=utf-8`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `X-Agents-Office-Version`). Any other name returns 404. The files come from `OFFICE_COLLECTOR_DIR` (default: `collector/` next to the server bundle, `/app/collector` in the image).

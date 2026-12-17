@@ -3,6 +3,7 @@ export enum Provider {
   Droid = 'droid',
   Gemini = 'gemini',
   Codex = 'codex',
+  Agy = 'agy',
 }
 
 export enum AgentStatus {
@@ -54,6 +55,7 @@ export enum ProviderFilter {
   Droid = 'droid',
   Gemini = 'gemini',
   Codex = 'codex',
+  Agy = 'agy',
 }
 
 /** Provider-independent event produced by an adapter from one hook payload. */

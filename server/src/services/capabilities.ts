@@ -36,5 +36,14 @@ export function buildCapabilities(seen: ReadonlySet<Provider>): Capabilities {
         'Codex notify fires only when a turn completes, so there is no live activity, attention or subagent data.',
       ],
     },
+    [Provider.Agy]: {
+      installed: seen.has(Provider.Agy),
+      attention: false,
+      notes: [
+        'Hooks come from ~/.gemini/config/hooks.json (SessionStart, PreInvocation, PreToolUse, PostToolUse, Stop).',
+        'Antigravity has no permission-prompt hook, so there is no attention state.',
+        'A conversation whose id differs from rootConversationId is shown as a child (sub-agent payloads not yet captured).',
+      ],
+    },
   };
 }
