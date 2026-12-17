@@ -32,8 +32,7 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}},enable={{is_not_prerelease}}
-            type=raw,value=latest,enable={{is_not_prerelease}}
+            type=semver,pattern={{major}}
       - id: build
         uses: docker/build-push-action@v6
         with:
