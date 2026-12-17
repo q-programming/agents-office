@@ -42,5 +42,5 @@ export function toIso(timestamp: unknown, fallbackMs: number): string {
 /** Deterministic id so a retried or duplicated POST of the same hook is dropped. */
 export function buildEventId(...parts: Array<string | number | undefined>): string {
   const joined = parts.map((part) => String(part ?? '')).join('\u0000');
-  return createHash('sha1').update(joined).digest('hex').slice(0, EVENT_ID_LENGTH);
+  return createHash('sha256').update(joined).digest('hex').slice(0, EVENT_ID_LENGTH);
 }

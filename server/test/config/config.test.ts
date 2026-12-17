@@ -1,6 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadConfig, loadToken, resolveDataDir } from '../../src/config/config.js';
 
@@ -64,7 +64,7 @@ describe('config', () => {
       OFFICE_PRUNE_MS: '20',
       OFFICE_CHILD_PRUNE_MS: '30',
       OFFICE_WEB_DIR: '/w',
-      OFFICE_TRANSCRIPT_ROOTS: '/a::/b',
+      OFFICE_TRANSCRIPT_ROOTS: `/a${delimiter}${delimiter}/b`,
       OFFICE_ALLOWED_HOSTS: ' Office.LAN , x.test',
     });
     expect(config).toMatchObject({

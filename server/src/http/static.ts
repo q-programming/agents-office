@@ -1,5 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import type { ServerResponse } from 'node:http';
 import { HttpStatus } from './status.js';
 
@@ -54,13 +54,14 @@ export async function serveStatic(
     response.writeHead(HttpStatus.NotFound, SECURITY_HEADERS).end();
     return;
   }
-  let file = normalize(join(webDir, requested === '/' ? 'index.html' : requested));
-  if (file !== webDir && !file.startsWith(webDir + sep)) {
+  const root = resolve(webDir);
+  let file = resolve(root, `.${sep}${requested === '/' ? 'index.html' : requested}`);
+  if (file !== root && !file.startsWith(root + sep)) {
     response.writeHead(HttpStatus.Forbidden, SECURITY_HEADERS).end();
     return;
   }
   if (!(await isFile(file))) {
-    file = join(webDir, 'index.html');
+    file = join(root, 'index.html');
   }
   try {
     const data = await readFile(file);
