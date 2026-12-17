@@ -1,6 +1,7 @@
 import { AgentStatus, AttentionKind, EventType, Provider } from '@office/shared';
 import { describe, expect, it } from 'vitest';
 import { normalize } from '../../src/adapters/normalize.js';
+import { AgentState } from '../../src/domain/agent-state.js';
 import { loadFixture, mustGet, replay, toEvents } from '../helpers.js';
 
 // Fixtures are synthetic, built from the CLI docs: payload shapes are UNVERIFIED against live CLIs.
@@ -138,6 +139,28 @@ describe('Antigravity adapter (payloads captured from a live agy)', () => {
     expect(child[0]?.sessionId).toBe('agy-1');
     expect(child[0]?.agentId).toBe('c-2');
     expect(child[0]?.parentAgentId).toBe('agy-1');
+  });
+
+  it('shows a permission prompt from the collector watcher and clears it when the tool finishes', () => {
+    const state = new AgentState();
+    replay(events.slice(0, 3), state);
+    const prompt = normalize({
+      provider: Provider.Agy,
+      event: 'PermissionPrompt',
+      receivedAt: Date.parse(mustGet(events[2], 'tool event').timestamp) + 500,
+      payload: {
+        conversationId: 'agy-1',
+        hookEventName: 'PermissionPrompt',
+        toolCall: { id: mustGet(events[2]?.invocationId, 'tool call id'), name: 'run_command' },
+      },
+    });
+    replay(prompt, state);
+    const agent = mustGet(state.agents.get('agy:agy-1'), 'agy agent');
+    expect(agent.status).toBe(AgentStatus.Attention);
+    expect(agent.attention?.kind).toBe(AttentionKind.PermissionPrompt);
+    replay(events.slice(3, 4), state);
+    expect(agent.status).toBe(AgentStatus.Thinking);
+    expect(agent.attention).toBeUndefined();
   });
 
   it('ignores invalid payloads and unknown hooks', () => {

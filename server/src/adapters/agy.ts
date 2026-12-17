@@ -1,4 +1,4 @@
-import { EventType, Provider, type AgentEvent } from '@office/shared';
+import { AttentionKind, EventType, Provider, type AgentEvent } from '@office/shared';
 import { describeTool, describeToolDetail } from '../utils/activity.js';
 import { asString, buildEventId, isObject, toIso, type RawHook } from './util.js';
 
@@ -6,7 +6,7 @@ import { asString, buildEventId, isObject, toIso, type RawHook } from './util.js
  * Antigravity CLI (`agy`) hooks, configured in ~/.gemini/config/hooks.json. Payloads are camelCase (verified against a
  * live `agy`) with common fields conversationId, rootConversationId, cwd, transcriptPath, hookEventName. A conversation
  * whose conversationId differs from rootConversationId is treated as a child of the root (the sub-agent payload itself
- * has not been captured). There is no permission-prompt event, so Attention is never produced. Prompts
+ * has not been captured). There is no permission-prompt hook; that state comes from the collector watching agy's log. Prompts
  * (`lastUserInput`), model output and tool results are never read or stored.
  */
 enum AgyHook {
@@ -14,6 +14,8 @@ enum AgyHook {
   PreInvocation = 'PreInvocation',
   PreToolUse = 'PreToolUse',
   PostToolUse = 'PostToolUse',
+  // Not a real agy hook: the collector's log watcher sends it when agy logs that it is showing a permission prompt.
+  PermissionPrompt = 'PermissionPrompt',
   Stop = 'Stop',
 }
 
@@ -90,6 +92,17 @@ export function adaptAgy(raw: RawHook): AgentEvent[] {
         { ...base, eventId: eventId(), type: EventType.Thinking, activity: ACTIVITY.thinking },
       ];
     case AgyHook.PreToolUse: {
+      if (toolName === 'ask_question') {
+        return [
+          {
+            ...base,
+            eventId: eventId(asString(toolCall.id), toolName),
+            type: EventType.Attention,
+            invocationId: asString(toolCall.id),
+            attention: { kind: AttentionKind.AskUser },
+          },
+        ];
+      }
       const tool = TOOL_ALIASES[toolName ?? ''] ?? toolName;
       const args = toSharedArgs(toolCall.args);
       return [
@@ -97,18 +110,39 @@ export function adaptAgy(raw: RawHook): AgentEvent[] {
           ...base,
           eventId: eventId(asString(toolCall.id), toolName),
           type: EventType.Activity,
+          invocationId: asString(toolCall.id),
           activity: describeTool(tool, args),
           activityDetail: describeToolDetail(tool, args),
         },
       ];
     }
     case AgyHook.PostToolUse:
+      if (toolName === 'ask_question') {
+        return [
+          {
+            ...base,
+            eventId: eventId(asString(toolCall.id), 'post'),
+            type: EventType.AttentionCleared,
+          },
+        ];
+      }
       return [
         {
           ...base,
           eventId: eventId(asString(toolCall.id), 'post'),
           type: EventType.Thinking,
+          invocationId: asString(toolCall.id),
           activity: ACTIVITY.reviewingResults,
+        },
+      ];
+    case AgyHook.PermissionPrompt:
+      return [
+        {
+          ...base,
+          eventId: eventId(asString(toolCall.id), 'prompt'),
+          type: EventType.Attention,
+          invocationId: asString(toolCall.id),
+          attention: { kind: AttentionKind.PermissionPrompt },
         },
       ];
     case AgyHook.Stop:

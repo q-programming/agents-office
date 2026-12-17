@@ -38,10 +38,10 @@ export function buildCapabilities(seen: ReadonlySet<Provider>): Capabilities {
     },
     [Provider.Agy]: {
       installed: seen.has(Provider.Agy),
-      attention: false,
+      attention: true,
       notes: [
         'Hooks come from ~/.gemini/config/hooks.json (SessionStart, PreInvocation, PreToolUse, PostToolUse, Stop).',
-        'Antigravity has no permission-prompt hook, so there is no attention state.',
+        'Antigravity has no permission-prompt hook. The collector watches agy\'s own log for "Surfacing tool confirmation" right after each tool starts (undocumented, best effort). ask_question is reported as a question.',
         'A conversation whose id differs from rootConversationId is shown as a child (sub-agent payloads not yet captured).',
       ],
     },

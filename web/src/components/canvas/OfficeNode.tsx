@@ -73,7 +73,7 @@ export const OfficeNode = memo(({ data }: NodeProps<AgentFlowNode>): ReactElemen
         <span className="truncate">{title}</span>
         <span className="ml-2 flex shrink-0 items-center gap-1">
           <span className="opacity-80">
-            {depth === 0 ? provider.name : `Sub-agent${depth > 1 ? ` L${depth}` : ''}`}
+            {depth === 0 ? provider.short : `Sub-agent${depth > 1 ? ` L${depth}` : ''}`}
           </span>
           <DismissAgentButton agentId={agent.id} />
         </span>

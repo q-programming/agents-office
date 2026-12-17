@@ -347,9 +347,13 @@ Verified against Copilot CLI 1.0.128 and Droid 1.35.0.
 - **Gemini CLI and Codex are unverified.** Their payload shapes come from documentation, not captures. Gemini hooks carry
   no parent id, so only root sessions show. Codex `notify` fires only on turn completion: expect an idle agent per
   thread, with no live activity or attention. The Codex hook never reads or stores `input-messages` or `last-assistant-message`.
-- **Antigravity CLI has no attention state.** It exposes no permission-prompt hook, so agents show working, thinking and
-  idle only. Conversations whose id differs from `rootConversationId` are drawn as children; that sub-agent payload has
-  not been captured yet. Prompts and tool results are never read or stored.
+- **Antigravity CLI permission prompts are detected from agy's log, which may break.** `agy` has no permission hook, so
+  a short-lived watcher started by the hook looks for `Surfacing tool confirmation` in `~/.gemini/antigravity-cli/log`.
+  That log line is undocumented and could change in any `agy` update; if it does, approval prompts silently stop
+  showing as attention and everything else keeps working. Details in
+  [docs/INTEGRATION.md](docs/INTEGRATION.md#permission-prompts-log-based-undocumented). `ask_question` is detected through
+  its documented `PreToolUse`. Conversations whose id differs from `rootConversationId` are drawn as children;
+  that sub-agent payload has not been captured yet. Prompts and tool results are never read or stored.
 
 ## License
 

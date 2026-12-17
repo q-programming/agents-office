@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { test } from 'node:test';
@@ -164,6 +164,50 @@ test('sends its version in x-agents-office-collector', async () => {
       });
       assert.equal(requests.length, 1);
       assert.equal(requests[0].headers['x-agents-office-collector'], pkg.version);
+    },
+  );
+});
+
+test('agy: a logged permission prompt after PreToolUse is forwarded as PermissionPrompt', async () => {
+  const logDir = mkdtempSync(join(tmpdir(), 'agy-log-'));
+  const logFile = join(logDir, 'cli-1.log');
+  writeFileSync(logFile, 'I0 started\n');
+  await withServer(
+    (_req, res) => res.writeHead(204).end(),
+    async (url, requests) => {
+      const payload = {
+        hookEventName: 'PreToolUse',
+        conversationId: 'c1',
+        toolCall: { id: 't1', name: 'read_file', args: { Path: 'SECRET' } },
+      };
+      // agy can write the prompt line before the watcher process is up, so it is logged just before the hook runs.
+      const at = new Date(Date.now() - 100);
+      const pad = (n, w = 2) => String(n).padStart(w, '0');
+      const stamp = `I${pad(at.getMonth() + 1)}${pad(at.getDate())} ${pad(at.getHours())}:${pad(at.getMinutes())}:${pad(at.getSeconds())}.${pad(at.getMilliseconds(), 3)}000`;
+      appendFileSync(
+        logFile,
+        `${stamp}     1 tool_confirmation_manager.go:299] Surfacing tool confirmation: "ReadFile" at step 3\n`,
+      );
+      const result = await runHook({
+        args: ['agy', 'PreToolUse'],
+        stdin: JSON.stringify(payload),
+        env: {
+          OFFICE_URL: url,
+          OFFICE_TOKEN: 'secret-token-0123456789',
+          OFFICE_AGY_LOG_DIR: logDir,
+        },
+      });
+      assert.equal(result.code, 0);
+      assert.equal(result.out, '');
+      const deadline = Date.now() + 5000;
+      while (requests.length < 2 && Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      assert.equal(requests.length, 2);
+      const prompt = JSON.parse(requests[1].body);
+      assert.equal(prompt.event, 'PermissionPrompt');
+      assert.equal(prompt.payload.toolCall.id, 't1');
+      assert.ok(!requests[1].body.includes('SECRET'));
     },
   );
 });

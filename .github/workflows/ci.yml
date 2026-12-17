@@ -77,6 +77,9 @@ jobs:
       security-events: write
     env:
       PUSH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+      # Fast UPX for PRs/develop; -9 for the published master image (--best saves ~2 MB more but takes ~12 min)
+      UPX_LEVEL: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && '-9' || '-1' }}
+      REGISTRY_CACHE: ghcr.io/q-programming/agents-office:buildcache
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
@@ -103,7 +106,10 @@ jobs:
           file: ./Dockerfile
           load: true
           tags: ${{ env.IMAGE_NAME }}:scan
-          cache-from: type=gha
+          build-args: UPX_LEVEL=${{ env.UPX_LEVEL }}
+          cache-from: |
+            type=gha
+            type=registry,ref=${{ env.REGISTRY_CACHE }}
       - name: Trivy scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -122,8 +128,13 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           sbom: true
           provenance: mode=max
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          build-args: UPX_LEVEL=${{ env.UPX_LEVEL }}
+          cache-from: |
+            type=gha
+            type=registry,ref=${{ env.REGISTRY_CACHE }}
+          cache-to: |
+            type=gha,mode=max
+            ${{ env.PUSH == 'true' && format('type=registry,ref={0},mode=max', env.REGISTRY_CACHE) || '' }}
 
   # Single stable status check for rulesets: require only "CI passed"
   ci-passed:

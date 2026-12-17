@@ -120,9 +120,42 @@ Verified against a live `agy` (payloads captured on Windows; fixture `server/tes
   args such as `CommandLine` are mapped to the shared vocabulary); PostToolUse → thinking; Stop → idle.
 - Identity: agentId = `conversationId`, sessionId = `rootConversationId`. If they differ the conversation is a child of the
   root (inferred; sub-agent payloads not yet captured).
-- No attention state (no permission-prompt hook) and no session-end event, so ended sessions go Disconnected via the sweeper.
+- `ask_question` (a documented tool) is mapped to the ask-user attention on `PreToolUse` and cleared on `PostToolUse`.
+- There is no session-end event, so ended sessions go Disconnected via the sweeper.
 - Never read: `lastUserInput`, `result` (tool output), model output.
 - Hook stdout is parsed strictly as JSON by agy; the forwarder prints nothing and agy accepts that.
+
+### Permission prompts (log-based, undocumented)
+
+Antigravity documents six hook events (`SessionStart`, `PreInvocation`, `PostInvocation`, `PreToolUse`, `PostToolUse`,
+`Stop`) and none fires when it asks the user to approve a tool, so attention cannot come from hooks. Detection relies on
+agy's own log instead, which is **not a documented interface and may change in any agy release**.
+
+How it works (`collector/agents-office-hook.mjs`):
+
+1. On every agy `PreToolUse` the forwarder posts the event as usual, then spawns a detached copy of itself
+   (`--agy-watch`) and exits. The hook never waits, so agy is not slowed down.
+2. The watcher polls (250 ms, for 6 s) the newest `~/.gemini/antigravity-cli/log/cli-*.log`
+   (`$GEMINI_HOME` honoured; `OFFICE_AGY_LOG_DIR` overrides the directory, used by tests).
+3. It looks in the last 64 KB for a line containing `Surfacing tool confirmation`, e.g.
+   `I1217 19:03:39.753612 ... tool_confirmation_manager.go:299] Surfacing tool confirmation: "ReadFile" at step 21`.
+4. If the line's timestamp (glog format, local time) is no older than 1.5 s before the hook started, it posts a synthetic
+   `PermissionPrompt` event (tool call id only, no arguments). The server maps it to an `Attention` event of kind
+   `PermissionPrompt`.
+5. The tool's `PostToolUse` carries the same tool call id and clears the attention, as for other providers.
+
+Design notes:
+
+- Lines are matched by timestamp, not file offset. agy logs the prompt about 30 ms after the hook fires, which is
+  usually before the watcher process has started, so an offset taken at watcher start misses it.
+- Only the newest log file is read, so two concurrent agy sessions could in theory be confused. The 1.5 s window and the
+  tool call id on the event keep that unlikely.
+- If the log format, location or marker text changes, the only effect is that permission prompts no longer show as
+  attention; everything else keeps working. Fix by updating `AGY_PROMPT_MARKER` and `glogTimeMs` in the forwarder.
+- An earlier "tool running for more than N seconds" guess was rejected: slow tools (builds, tests) are
+  indistinguishable from a permission wait and produced false positives.
+- Covered by `collector/test/hook.test.mjs` (log line written before the hook runs) and the Antigravity block in
+  `server/test/adapters/providers.test.ts`.
 
 ## Server-served collector
 

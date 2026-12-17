@@ -15,6 +15,8 @@ RUN npm run build -w web && \
     mkdir /data-empty
 
 FROM node:22-alpine AS node-slim
+# UPX effort: -1 (fast) .. -9, or --best (~2 MB smaller than -9 but ~19x slower); CI uses -1 for PRs, -9 for master.
+ARG UPX_LEVEL=-9
 RUN apk add --no-cache binutils upx
 # Same-distro musl/libstdc++/libgcc as the node binary links against; -L dereferences the libstdc++ symlink.
 RUN mkdir -p /rootfs/lib /rootfs/usr/lib && \
@@ -23,8 +25,11 @@ RUN mkdir -p /rootfs/lib /rootfs/usr/lib && \
     cp -L /usr/lib/libstdc++.so.6 /usr/lib/libgcc_s.so.1 /rootfs/usr/lib/ && \
     strip --strip-unneeded /rootfs/usr/lib/*.so.* && \
     mkdir -p /rootfs/licenses && \
-    { cp /usr/local/LICENSE /rootfs/licenses/NODE_LICENSE 2>/dev/null || cp /usr/local/share/doc/node/LICENSE /rootfs/licenses/NODE_LICENSE; } && \
-    if [ "$(uname -m)" = "x86_64" ]; then (upx --best --lzma -q /rootfs/node || upx --best -q /rootfs/node); fi
+    { cp /usr/local/LICENSE /rootfs/licenses/NODE_LICENSE 2>/dev/null \
+      || cp /usr/local/share/doc/node/LICENSE /rootfs/licenses/NODE_LICENSE 2>/dev/null \
+      || wget -qO /rootfs/licenses/NODE_LICENSE "https://raw.githubusercontent.com/nodejs/node/v${NODE_VERSION}/LICENSE"; } && \
+    test -s /rootfs/licenses/NODE_LICENSE && \
+    if [ "$(uname -m)" = "x86_64" ]; then upx ${UPX_LEVEL} -q /rootfs/node; fi
 
 FROM scratch
 ARG VERSION=dev
