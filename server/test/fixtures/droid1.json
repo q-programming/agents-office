@@ -1,0 +1,347 @@
+[
+  {
+    "label": "SessionStart",
+    "recvAt": 1797430439275,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "SessionStart",
+      "source": "startup",
+      "CLAUDE_ENV_FILE": "<redacted>"
+    }
+  },
+  {
+    "label": "UserPromptSubmit",
+    "recvAt": 1797430439415,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "UserPromptSubmit",
+      "message_id": "00000000-0000-4000-8000-000000000002",
+      "prompt": "<redacted>",
+      "has_images": false
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430443101,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Script",
+      "tool_input": {
+        "script": "<redacted>"
+      }
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430443254,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Task",
+      "tool_input": {
+        "subagent_type": "worker",
+        "description": "Run alpha-task",
+        "prompt": "<redacted>"
+      }
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430443269,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Task",
+      "tool_input": {
+        "subagent_type": "worker",
+        "description": "Run beta-task",
+        "prompt": "<redacted>"
+      }
+    }
+  },
+  {
+    "label": "SessionStart",
+    "recvAt": 1797430443714,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000003",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000003.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "SessionStart",
+      "source": "startup",
+      "calling_session_id": "00000000-0000-4000-8000-000000000001",
+      "CLAUDE_ENV_FILE": "<redacted>"
+    }
+  },
+  {
+    "label": "SessionStart",
+    "recvAt": 1797430443783,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000004",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000004.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "SessionStart",
+      "source": "startup",
+      "calling_session_id": "00000000-0000-4000-8000-000000000001",
+      "CLAUDE_ENV_FILE": "<redacted>"
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430447362,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000003",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000003.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Script",
+      "tool_input": {
+        "script": "<redacted>"
+      }
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430447665,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000004",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000004.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Script",
+      "tool_input": {
+        "script": "<redacted>"
+      }
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430447769,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000003",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000003.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Execute",
+      "tool_input": {
+        "command": "beta-task",
+        "summary": "Run beta-task command",
+        "riskLevel": "medium"
+      }
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 1797430447861,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000004",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000004.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Execute",
+      "tool_input": {
+        "summary": "Run alpha-task command",
+        "command": "alpha-task",
+        "riskLevel": "low"
+      }
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 1797430448343,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000003",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000003.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Script",
+      "tool_input": {
+        "script": "<redacted>"
+      },
+      "tool_response": "<redacted>"
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 1797430448362,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000004",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000004.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Script",
+      "tool_input": {
+        "script": "<redacted>"
+      },
+      "tool_response": "<redacted>"
+    }
+  },
+  {
+    "label": "SubagentStop",
+    "recvAt": 1797430451083,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000003",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000003.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "message_id": "00000000-0000-4000-8000-000000000005",
+      "stop_hook_active": false,
+      "tool_execution_count": 1,
+      "elapsed_time": 6293,
+      "hook_event_name": "SubagentStop",
+      "calling_session_id": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "label": "SessionEnd",
+    "recvAt": 1797430451369,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000003",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000003.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "SessionEnd",
+      "message_id": "00000000-0000-4000-8000-000000000005",
+      "reason": "other",
+      "session_duration_ms": 7625,
+      "message_count": 12
+    }
+  },
+  {
+    "label": "SubagentStop",
+    "recvAt": 1797430451411,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000004",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000004.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "message_id": "00000000-0000-4000-8000-000000000006",
+      "stop_hook_active": false,
+      "tool_execution_count": 1,
+      "elapsed_time": 6594,
+      "hook_event_name": "SubagentStop",
+      "calling_session_id": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "label": "SessionEnd",
+    "recvAt": 1797430451663,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000004",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000004.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "SessionEnd",
+      "message_id": "00000000-0000-4000-8000-000000000006",
+      "reason": "other",
+      "session_duration_ms": 7894,
+      "message_count": 12
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 1797430454509,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Task",
+      "tool_input": {
+        "subagent_type": "worker",
+        "description": "Run beta-task",
+        "prompt": "<redacted>"
+      },
+      "tool_response": "<redacted>"
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 1797430454667,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Task",
+      "tool_input": {
+        "subagent_type": "worker",
+        "description": "Run alpha-task",
+        "prompt": "<redacted>"
+      },
+      "tool_response": "<redacted>"
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 1797430454809,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "PostToolUse",
+      "tool_name": "Script",
+      "tool_input": {
+        "script": "<redacted>"
+      },
+      "tool_response": "<redacted>"
+    }
+  },
+  {
+    "label": "Stop",
+    "recvAt": 1797430457607,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "message_id": "tool-catalog-update-00000000-0000-4000-8000-000000000007",
+      "stop_hook_active": false,
+      "tool_execution_count": 1,
+      "elapsed_time": 18122,
+      "hook_event_name": "Stop",
+      "session_kind": "user"
+    }
+  },
+  {
+    "label": "SessionEnd",
+    "recvAt": 1797430457698,
+    "payload": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "transcript_path": "/home/u/.factory/sessions/-tmp-demo-work/00000000-0000-4000-8000-000000000001.jsonl",
+      "cwd": "/tmp/demo-work",
+      "permission_mode": "auto-high",
+      "hook_event_name": "SessionEnd",
+      "message_id": "tool-catalog-update-00000000-0000-4000-8000-000000000007",
+      "reason": "other",
+      "session_duration_ms": 18382,
+      "message_count": 20
+    }
+  }
+]

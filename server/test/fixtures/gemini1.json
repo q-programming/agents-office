@@ -1,0 +1,81 @@
+[
+  {
+    "label": "SessionStart",
+    "recvAt": 1000,
+    "payload": {
+      "session_id": "g-1",
+      "transcript_path": "/home/u/.gemini/tmp/x/chats/s.json",
+      "cwd": "/work/app",
+      "hook_event_name": "SessionStart",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "source": "startup"
+    }
+  },
+  {
+    "label": "BeforeAgent",
+    "recvAt": 2000,
+    "payload": {
+      "session_id": "g-1",
+      "cwd": "/work/app",
+      "hook_event_name": "BeforeAgent",
+      "prompt": "SECRET PROMPT"
+    }
+  },
+  {
+    "label": "BeforeTool",
+    "recvAt": 3000,
+    "payload": {
+      "session_id": "g-1",
+      "cwd": "/work/app",
+      "hook_event_name": "BeforeTool",
+      "tool_name": "run_shell_command",
+      "tool_input": { "command": "npm test" }
+    }
+  },
+  {
+    "label": "AfterTool",
+    "recvAt": 4000,
+    "payload": {
+      "session_id": "g-1",
+      "cwd": "/work/app",
+      "hook_event_name": "AfterTool",
+      "tool_name": "run_shell_command",
+      "tool_input": { "command": "npm test" },
+      "tool_response": { "llmContent": "SECRET OUTPUT" }
+    }
+  },
+  {
+    "label": "Notification",
+    "recvAt": 5000,
+    "payload": {
+      "session_id": "g-1",
+      "cwd": "/work/app",
+      "hook_event_name": "Notification",
+      "notification_type": "ToolPermission",
+      "message": "Allow shell?",
+      "details": {}
+    }
+  },
+  {
+    "label": "AfterAgent",
+    "recvAt": 6000,
+    "payload": {
+      "session_id": "g-1",
+      "cwd": "/work/app",
+      "hook_event_name": "AfterAgent",
+      "prompt": "SECRET PROMPT",
+      "prompt_response": "SECRET REPLY",
+      "stop_hook_active": false
+    }
+  },
+  {
+    "label": "SessionEnd",
+    "recvAt": 7000,
+    "payload": {
+      "session_id": "g-1",
+      "cwd": "/work/app",
+      "hook_event_name": "SessionEnd",
+      "reason": "exit"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+# Optional override (Linux, macOS, WSL): lets the server read sub-agent task labels and session titles from the CLIs'
+# transcripts. Read-only, same host paths so the path in the hook payload resolves inside the container.
+# Use with: docker compose -f docker-compose.yml -f docker-compose.transcripts.yml up -d
+# `npm run docker:up` adds it automatically when HOME is a POSIX path.
+services:
+  office:
+    environment:
+      OFFICE_TRANSCRIPT_ROOTS: ${HOME}/.factory/sessions:${HOME}/.copilot/session-state
+    volumes:
+      - ${HOME}/.factory/sessions:${HOME}/.factory/sessions:ro
+      - ${HOME}/.copilot/session-state:${HOME}/.copilot/session-state:ro

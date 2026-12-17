@@ -1,0 +1,188 @@
+[
+  {
+    "label": "SessionStart",
+    "recvAt": 1000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "hookEventName": "SessionStart",
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PreInvocation",
+    "recvAt": 2000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "hookEventName": "PreInvocation",
+      "initialNumSteps": 1,
+      "invocationNum": 0,
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 3000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "stepIdx": 2,
+      "toolCall": {
+        "args": {
+          "CommandLine": "echo hi",
+          "WaitMsBeforeAsync": 5000,
+          "toolSummary": "Echo hi command"
+        },
+        "id": "call_8411633574190284314",
+        "name": "run_command"
+      },
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 4000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "error": "",
+      "hookEventName": "PostToolUse",
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "result": "SECRET RESULT",
+      "rootConversationId": "agy-1",
+      "stepIdx": 2,
+      "toolCall": {
+        "args": {
+          "CommandLine": "echo hi",
+          "WaitMsBeforeAsync": 5000,
+          "toolSummary": "Echo hi command"
+        },
+        "id": "call_8411633574190284314",
+        "name": "run_command"
+      },
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PreInvocation",
+    "recvAt": 5000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "hookEventName": "PreInvocation",
+      "initialNumSteps": 3,
+      "invocationNum": 1,
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PreToolUse",
+    "recvAt": 6000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "stepIdx": 4,
+      "toolCall": {
+        "args": {
+          "Path": "/work/app/cap.mjs"
+        },
+        "id": "call_10296557447386300251",
+        "name": "read_file"
+      },
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PostToolUse",
+    "recvAt": 7000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "error": "",
+      "hookEventName": "PostToolUse",
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "result": "SECRET RESULT",
+      "rootConversationId": "agy-1",
+      "stepIdx": 4,
+      "toolCall": {
+        "args": {
+          "Path": "/work/app/cap.mjs"
+        },
+        "id": "call_10296557447386300251",
+        "name": "read_file"
+      },
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "PreInvocation",
+    "recvAt": 8000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "hookEventName": "PreInvocation",
+      "initialNumSteps": 5,
+      "invocationNum": 2,
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  },
+  {
+    "label": "Stop",
+    "recvAt": 9000,
+    "payload": {
+      "artifactDirectoryPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1",
+      "continuationActive": false,
+      "conversationId": "agy-1",
+      "cwd": "/work/app",
+      "error": "",
+      "executionNum": 0,
+      "fullyIdle": true,
+      "hookEventName": "Stop",
+      "lastUserInput": "SECRET PROMPT",
+      "modelName": "gemini-4-hydrogen-high",
+      "rootConversationId": "agy-1",
+      "terminationReason": "NO_TOOL_CALL",
+      "transcriptPath": "C:/Users/Kuba/.gemini/antigravity-cli/brain/agy-1/.system_generated/logs/transcript_full.jsonl",
+      "workspacePaths": ["/work/app"]
+    }
+  }
+]

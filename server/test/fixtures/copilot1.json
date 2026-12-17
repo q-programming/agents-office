@@ -1,0 +1,330 @@
+[
+  {
+    "label": "sessionStart",
+    "recvAt": 1797430520085,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430520022,
+      "cwd": "/tmp/demo-work",
+      "source": "new",
+      "initialPrompt": "<redacted>"
+    }
+  },
+  {
+    "label": "userPromptSubmitted",
+    "recvAt": 1797430520197,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430520146,
+      "cwd": "/tmp/demo-work",
+      "prompt": "<redacted>"
+    }
+  },
+  {
+    "label": "preToolUse",
+    "recvAt": 1797430522946,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430522874,
+      "cwd": "/tmp/demo-work",
+      "toolCallId": "toolu_01VHbpFPwx1WbDerV519JoDM",
+      "toolName": "task",
+      "toolArgs": {
+        "name": "list-files",
+        "prompt": "<redacted>",
+        "agent_type": "explore",
+        "description": "List files",
+        "mode": "background"
+      }
+    }
+  },
+  {
+    "label": "preToolUse",
+    "recvAt": 1797430522953,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430522874,
+      "cwd": "/tmp/demo-work",
+      "toolCallId": "toolu_01CDSAh4crQaPDCWHC6pbiTc",
+      "toolName": "task",
+      "toolArgs": {
+        "name": "report-cwd",
+        "prompt": "<redacted>",
+        "agent_type": "explore",
+        "description": "Report cwd",
+        "mode": "background"
+      }
+    }
+  },
+  {
+    "label": "postToolUse",
+    "recvAt": 1797430523161,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430523073,
+      "cwd": "/tmp/demo-work",
+      "toolCallId": "toolu_01VHbpFPwx1WbDerV519JoDM",
+      "toolName": "task",
+      "toolArgs": {
+        "name": "list-files",
+        "prompt": "<redacted>",
+        "agent_type": "explore",
+        "description": "List files",
+        "mode": "background"
+      },
+      "toolResult": "<redacted>"
+    }
+  },
+  {
+    "label": "postToolUse",
+    "recvAt": 1797430523334,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430523223,
+      "cwd": "/tmp/demo-work",
+      "toolCallId": "toolu_01CDSAh4crQaPDCWHC6pbiTc",
+      "toolName": "task",
+      "toolArgs": {
+        "name": "report-cwd",
+        "prompt": "<redacted>",
+        "agent_type": "explore",
+        "description": "Report cwd",
+        "mode": "background"
+      },
+      "toolResult": "<redacted>"
+    }
+  },
+  {
+    "label": "subagentStart",
+    "recvAt": 1797430523465,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430523406,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "agentName": "explore",
+      "agentId": "00000000-0000-4000-8000-000000000009",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "subagentStart",
+    "recvAt": 1797430523559,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430523451,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "agentName": "explore",
+      "agentId": "00000000-0000-4000-8000-000000000010",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "userPromptSubmitted",
+    "recvAt": 1797430523600,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000009",
+      "timestamp": 1797430523519,
+      "cwd": "/tmp/demo-work",
+      "prompt": "<redacted>",
+      "agentId": "00000000-0000-4000-8000-000000000009",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "userPromptSubmitted",
+    "recvAt": 1797430523716,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000010",
+      "timestamp": 1797430523608,
+      "cwd": "/tmp/demo-work",
+      "prompt": "<redacted>",
+      "agentId": "00000000-0000-4000-8000-000000000010",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "agentStop",
+    "recvAt": 1797430524697,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430524645,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "stopReason": "end_turn",
+      "stop_hook_active": false
+    }
+  },
+  {
+    "label": "sessionEnd",
+    "recvAt": 1797430524796,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430524756,
+      "cwd": "/tmp/demo-work",
+      "reason": "complete"
+    }
+  },
+  {
+    "label": "preToolUse",
+    "recvAt": 1797430525299,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000010",
+      "timestamp": 1797430525220,
+      "cwd": "/tmp/demo-work",
+      "toolCallId": "call_ec9343d0706241c68319408f6a9d11d5",
+      "toolName": "view",
+      "toolArgs": {
+        "path": "/tmp/demo-work"
+      },
+      "agentId": "00000000-0000-4000-8000-000000000010",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "agentStop",
+    "recvAt": 1797430525439,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000009",
+      "timestamp": 1797430525391,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "stopReason": "end_turn",
+      "stop_hook_active": false,
+      "agentId": "00000000-0000-4000-8000-000000000009",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "postToolUse",
+    "recvAt": 1797430525460,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000010",
+      "timestamp": 1797430525361,
+      "cwd": "/tmp/demo-work",
+      "toolCallId": "call_ec9343d0706241c68319408f6a9d11d5",
+      "toolName": "view",
+      "toolArgs": {
+        "path": "/tmp/demo-work"
+      },
+      "toolResult": "<redacted>",
+      "agentId": "00000000-0000-4000-8000-000000000010",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "subagentStop",
+    "recvAt": 1797430525572,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430525522,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "agentId": "00000000-0000-4000-8000-000000000009",
+      "agentType": "explore",
+      "agentName": "explore",
+      "response": "<redacted>",
+      "stopReason": "end_turn",
+      "stop_hook_active": false,
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "agentStop",
+    "recvAt": 1797430526512,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000010",
+      "timestamp": 1797430526473,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "stopReason": "end_turn",
+      "stop_hook_active": false,
+      "agentId": "00000000-0000-4000-8000-000000000010",
+      "agentType": "explore",
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "subagentStop",
+    "recvAt": 1797430526584,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430526548,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "agentId": "00000000-0000-4000-8000-000000000010",
+      "agentType": "explore",
+      "agentName": "explore",
+      "response": "<redacted>",
+      "stopReason": "end_turn",
+      "stop_hook_active": false,
+      "parentAgentId": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "label": "userPromptSubmitted",
+    "recvAt": 1797430526668,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430526642,
+      "cwd": "/tmp/demo-work",
+      "prompt": "<redacted>"
+    }
+  },
+  {
+    "label": "notification",
+    "recvAt": 1797430526756,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430526718,
+      "cwd": "/tmp/demo-work",
+      "message": "Agent \"report-cwd\" (explore) has finished processing and is now idle.",
+      "title": "Agent report-cwd idle",
+      "hook_event_name": "Notification",
+      "notification_type": "agent_idle"
+    }
+  },
+  {
+    "label": "notification",
+    "recvAt": 1797430526821,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430526755,
+      "cwd": "/tmp/demo-work",
+      "message": "Agent \"list-files\" (explore) has finished processing and is now idle.",
+      "title": "Agent list-files idle",
+      "hook_event_name": "Notification",
+      "notification_type": "agent_idle"
+    }
+  },
+  {
+    "label": "agentStop",
+    "recvAt": 1797430528197,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430528166,
+      "cwd": "/tmp/demo-work",
+      "transcriptPath": "/home/u/.copilot/session-state/00000000-0000-4000-8000-000000000008/events.jsonl",
+      "stopReason": "end_turn",
+      "stop_hook_active": false
+    }
+  },
+  {
+    "label": "sessionEnd",
+    "recvAt": 1797430528295,
+    "payload": {
+      "sessionId": "00000000-0000-4000-8000-000000000008",
+      "timestamp": 1797430528233,
+      "cwd": "/tmp/demo-work",
+      "reason": "complete"
+    }
+  }
+]
