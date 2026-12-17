@@ -43,8 +43,35 @@ jobs:
       - name: Coverage
         run: npm run coverage --if-present
 
+  # Collector tests (3 OSes, incl. scarce macOS runners) run on master, or when the collector / this workflow changed
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      collector: ${{ steps.filter.outputs.collector }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          REF: ${{ github.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          touched=false
+          if [ "$REF" = refs/heads/master ]; then
+            touched=true
+          elif [ -n "$BASE_SHA" ] && ! echo "$BASE_SHA" | grep -qE '^0+$' && git cat-file -e "$BASE_SHA" 2>/dev/null; then
+            git diff --name-only "$BASE_SHA"...HEAD | grep -qE '^(collector/|\.github/workflows/ci\.yml$)' && touched=true
+          else
+            touched=true
+          fi
+          echo "collector=$touched" >> "$GITHUB_OUTPUT"
+
   collector-test:
     name: Collector tests (${{ matrix.os }})
+    needs: changes
+    if: needs.changes.outputs.collector == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
