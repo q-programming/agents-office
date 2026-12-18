@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Keep in sync with the root package.json version (a test enforces it). The server warns on mismatch.
-export const COLLECTOR_VERSION = '1.0.0';
+export const COLLECTOR_VERSION = '1.0.1';
 const MAX_PAYLOAD_BYTES = 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 1500;
 const DEFAULT_URL = 'http://127.0.0.1:3333';

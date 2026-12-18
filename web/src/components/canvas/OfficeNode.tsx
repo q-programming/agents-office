@@ -20,8 +20,7 @@ import { UnlinkedMarker } from './UnlinkedMarker';
 // Calm wall with a plain floor strip behind the desk. Deliberately no pattern, so the robot is the only detail.
 const ROOM_BACKGROUND =
   'linear-gradient(180deg, #1a2540 0%, #1a2540 62%, #243252 62%, #243252 100%)';
-const ROOT_ROBOT_SIZE = 104;
-const CHILD_ROBOT_SIZE = 94;
+const ROBOT_SIZE = 84;
 
 function activateOnKey(select: () => void): (event: KeyboardEvent) => void {
   return (event) => {
@@ -78,12 +77,12 @@ export const OfficeNode = memo(({ data }: NodeProps<AgentFlowNode>): ReactElemen
           <DismissAgentButton agentId={agent.id} />
         </span>
       </div>
-      <div className="absolute left-1/2 top-4 -translate-x-1/2">
+      <div className="absolute left-1/2 top-7 -translate-x-1/2">
         <Robot
           status={agent.status}
           provider={agent.provider}
           accent={accent}
-          size={depth === 0 ? ROOT_ROBOT_SIZE : CHILD_ROBOT_SIZE}
+          size={ROBOT_SIZE}
           seed={seedOf(agent.id)}
         />
       </div>

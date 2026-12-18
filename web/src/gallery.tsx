@@ -13,7 +13,7 @@ const Gallery = (): ReactElement => {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(4, 1fr)',
+        gridTemplateColumns: 'repeat(4, 180px)',
         gap: 24,
         padding: 24,
         color: '#cbd5e1',
@@ -23,9 +23,10 @@ const Gallery = (): ReactElement => {
       {STATUSES.map((status) => (
         <div
           key={status}
+          data-testid={`tile-${status}`}
           style={{ background: '#1a2540', borderRadius: 12, padding: 16, textAlign: 'center' }}
         >
-          <Robot status={status} provider={Provider.Droid} size={220} />
+          <Robot status={status} provider={Provider.Droid} size={140} />
           <div>{STATUS_STYLE[status].label}</div>
         </div>
       ))}

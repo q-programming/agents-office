@@ -27,12 +27,15 @@ events expand to show the command or file involved. Static version with the pane
 
 ### Key states
 
-|                                                                                                                                                   |                                                                                                                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| ![Needs attention](docs/screenshots/state-needs-attention.png)<br>**Needs attention**: waiting for permission approval or an answer to a question | ![Waiting for children](docs/screenshots/state-waiting-for-children.png)<br>**Waiting for children**: open delegation to sub-agents |
-| ![Working](docs/screenshots/state-working.png)<br>**Working**: running tools                                                                      | ![Thinking](docs/screenshots/state-thinking.png)<br>**Thinking**: reasoning or reading results                                      |
-| ![Idle](docs/screenshots/state-idle.png)<br>**Idle**: finished a turn, waiting for you                                                            | ![Completed](docs/screenshots/state-completed.png)<br>**Completed**: sub-agent finished                                             |
-| ![Disconnected](docs/screenshots/state-disconnected.png)<br>**Disconnected**: stopped reporting                                                   |                                                                                                                                     |
+|                                                                                                   |                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/state-needs-attention.png" alt="Needs attention" width="90">           | **Needs attention**: Waiting for permission approval or an answer to a question |
+| <img src="docs/screenshots/state-waiting-for-children.png" alt="Waiting for children" width="90"> | **Waiting for children**: Open delegation to sub-agents                         |
+| <img src="docs/screenshots/state-working.png" alt="Working" width="90">                           | **Working**: Running tools                                                      |
+| <img src="docs/screenshots/state-thinking.png" alt="Thinking" width="90">                         | **Thinking**: Reasoning or reading results                                      |
+| <img src="docs/screenshots/state-idle.png" alt="Idle" width="90">                                 | **Idle**: Finished a turn, waiting for you                                      |
+| <img src="docs/screenshots/state-completed.png" alt="Completed" width="90">                       | **Completed**: Sub-agent finished                                               |
+| <img src="docs/screenshots/state-disconnected.png" alt="Disconnected" width="90">                 | **Disconnected**: Stopped reporting                                             |
 
 ### Agent statuses
 
