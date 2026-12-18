@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1
+
+### Changed
+
+- Smaller robots in office nodes (single size for root and child agents) so they fit the boxes better; refreshed README state screenshots.
+- Dependencies: `concurrently` 10, `lucide-react` 1.x, `motion` 15.
+- CI: updated GitHub Actions (docker actions, `actions/checkout` v7, CodeQL v4, `action-gh-release` v3).
+- CI: collector tests on all three OSes now run only on `master` or when `collector/` changes; workflow-only edits no longer wait for macOS runners.
+
 ## 1.0.0
 
 ### Added
